@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow.ss - Built Around Your Schedule</title>
+    <style>
+        :root {
+            --bg-color: #f7f5ee;
+            --card-bg: #f3efe6;
+            --text-dark: #2c2c2c;
+            --accent-brown: #4a3b32;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(247, 245, 238, 0.95);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            z-index: 1000;
+            border-bottom: 1px solid #e3decb;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #7d6b5d;
+            text-decoration: underline;
+        }
+
+        /* Hero Section (Page 1) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-family: 'sans-serif';
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'sans-serif';
+            font-size: 0.95rem;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #f0eae1;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        /* About Section (Page 2) */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .about-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .about-box p {
+            font-family: 'sans-serif';
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .about-image-box {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1507842229432-152a24c61981?auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+            height: 350px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: var(--white);
+        }
+
+        .about-image-box h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-image-box p {
+            font-family: 'sans-serif';
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* How It Works Section (Page 3) */
+        .how-card {
+            background-color: var(--card-bg);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .how-card .subtitle {
+            font-family: 'sans-serif';
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .steps-list li {
+            font-family: 'sans-serif';
+            font-size: 1.1rem;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .steps-list li::before {
+            content: "•";
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Why StudyFlow Section (Page 4) */
+        .why-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .why-item {
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .why-item img {
+            width: 250px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .why-item h3 {
+            padding: 0 40px;
+            font-size: 1.3rem;
+            font-weight: normal;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-family: 'sans-serif';
+            font-size: 0.85rem;
+            color: #777;
+            border-top: 1px solid #e3decb;
+            margin-top: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav ul { display: none; } /* Simplified mobile view */
+            .hero h1 { font-size: 2.5rem; }
+            .about-container { grid-template-columns: 1fr; }
+            .why-item { flex-direction: column; align-items: flex-start; }
+            .why-item img { width: 100%; height: 120px; }
+            .why-item h3 { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <div class="logo">StudyFlow.ss</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#why">Why StudyFlow</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfcYmm1IA8tyVHpcTaq6HxOeMqOnXfKqaaDhWkYUqsK5yjd2g/viewform" target="_blank">Request a Plan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page 1: Home -->
+    <section id="home" class="hero">
+        <h1>Built Around Your Schedule</h1>
+        <p>Personalized study routine built around your day</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcYmm1IA8tyVHpcTaq6HxOeMqOnXfKqaaDhWkYUqsK5yjd2g/viewform" target="_blank" class="btn">Start Here</a>
+    </section>
+
+    <!-- Page 2: About Me -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-box">
+                <h3>Hey, I'm Lois</h3>
+                <p>Welcome to your new study routine: simple, balanced, and tailored around your day.</p>
+            </div>
+            <div class="about-image-box">
+                <h3>About me</h3>
+                <p>I'm Lois, a student who knows how overwhelming juggling classes, homework, and free time can get. I started StudyFlow to help other students build simple study routines that fit their real lives to help them stay on top and reduce stress.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: How It Works -->
+    <section id="how">
+        <h2 class="section-title">How It Works</h2>
+        <div class="how-card">
+            <div class="subtitle">3 Simple Steps • Takes 3 - 5 minutes</div>
+            <ul class="steps-list">
+                <li>Fill out a quick form with your classes, upcoming tests, and when you like to study.</li>
+                <li>I will build together step by step study plan tailored around your day.</li>
+                <li>You'll get your personalized plan sent straight to your email so you can start right away.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Page 4: Why StudyFlow -->
+    <section id="why">
+        <h2 class="section-title">Why StudyFlow</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80" alt="Desk setup">
+                <h3>Tailored to Your Classes</h3>
+            </div>
+            <div class="why-item">
+                <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=500&q=80" alt="Planner">
+                <h3>Saves Time and Stress</h3>
+            </div>
+            <div class="why-item">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80" alt="Landscape sunset">
+                <h3>100% Free and Personal</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 StudyFlow.ss • All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
